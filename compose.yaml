@@ -1,0 +1,43 @@
+﻿services:
+  db:
+    image: mysql:8.4
+    container_name: banco_mysql
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sistema-bancario-web:dev
+    container_name: banco_web
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      DJANGO_SETTINGS_MODULE: banco.settings_docker
+      DB_HOST: db
+      DB_PORT: "3306"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: gunicorn banco.wsgi:application --bind 0.0.0.0:8000
+
+volumes:
+  mysql_data:

@@ -659,3 +659,48 @@ def exportar_clientes_pdf(request):
     doc.build(elementos)
 
     return response
+
+# ==========================================
+# API REST - CLIENTES
+# ==========================================
+
+
+from rest_framework.permissions import IsAuthenticated
+from rest_framework import viewsets, status
+from rest_framework.response import Response
+from .serializers import ClienteSerializer
+from usuarios.api_permissions import GruposPermitidosAPI
+
+class ClienteViewSet(viewsets.ModelViewSet):
+
+    queryset = Cliente.objects.all().order_by("id")
+    serializer_class = ClienteSerializer
+    permission_classes = [GruposPermitidosAPI]
+
+    def get_permissions(self):
+
+        permisos_por_accion = {
+            "list": ["Administrador", "Cajero", "Supervisor"],
+            "retrieve": ["Administrador", "Cajero", "Supervisor"],
+            "create": ["Administrador", "Cajero"],
+            "update": ["Administrador"],
+            "partial_update": ["Administrador"],
+        }
+
+        self.grupos_permitidos = permisos_por_accion.get(
+            self.action, []
+        )
+
+        return [GruposPermitidosAPI()]
+
+    def destroy(self, request, *args, **kwargs):
+        return Response(
+            {
+                "detail": (
+                    "La eliminación física de clientes "
+                    "está deshabilitada. Debe utilizarse "
+                    "el procedimiento de desactivación."
+                )
+            },
+            status=status.HTTP_405_METHOD_NOT_ALLOWED
+        )

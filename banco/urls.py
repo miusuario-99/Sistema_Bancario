@@ -11,11 +11,11 @@ urlpatterns = [
     path("", views.dashboard, name="dashboard"),
     path("movimientos/", include("movimientos.urls")),
     path("clientes/", include("clientes.urls")),
+    path("api/", include("clientes.api_urls")),
     path("estado-cuenta/", views.estado_cuenta, name="estado_cuenta"),    
     path("estado-cuenta/pdf/<int:cuenta_id>/", views.estado_cuenta_pdf, 
         name="estado_cuenta_pdf",),
     path("cuentas/", include("cuentas.urls")),
     path("reportes/", include("reportes.urls")),
     path("auditoria/", include("auditoria.urls")),
-    path("usuarios/", include("usuarios.urls")),
-]
+    path("usuarios/", include("usuarios.urls")),]

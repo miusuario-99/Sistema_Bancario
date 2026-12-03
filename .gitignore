@@ -47,3 +47,6 @@ requirements_utf16_backup.txt
 banco/settings_concurrencia.py
 # Archivos estáticos generados por Django
 /staticfiles/
+
+# Variables locales de Docker
+.env.docker
