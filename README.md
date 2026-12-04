@@ -80,6 +80,101 @@ El proyecto fue desarrollado utilizando Django y una arquitectura organizada por
 | Pillow | Procesamiento de imágenes |
 | django-axes | Protección frente a intentos repetidos de autenticación |
 
+## API REST
+
+El proyecto incorpora una API REST desarrollada con Django REST Framework para la gestión de clientes.
+
+### Endpoint
+
+```text
+/api/clientes/
+```
+
+### Operaciones verificadas
+
+| Método HTTP | Operación | Resultado |
+|---|---|---|
+| GET | Consultar clientes | 200 OK |
+| POST | Registrar clientes | 201 Created |
+| PUT | Actualizar un cliente | 200 OK |
+| PATCH | Actualizar parcialmente | 200 OK |
+| DELETE | Eliminación física deshabilitada | 405 Method Not Allowed |
+
+### Seguridad de la API
+
+- Autenticación mediante sesiones de Django.
+- Control de permisos según grupos de usuarios.
+- Validación de datos mediante serializers.
+- Acceso diferenciado para Administrador, Cajero y Supervisor.
+- Eliminación física de clientes deshabilitada.
+
+## Ejecución con Docker
+
+El proyecto también puede ejecutarse mediante Docker y Docker Compose, utilizando contenedores independientes para Django y MySQL.
+
+### Tecnologías utilizadas
+
+- Docker Desktop.
+- Docker Compose.
+- Python 3.13.
+- Django 5.2.16.
+- MySQL 8.4.
+- Gunicorn.
+- WhiteNoise.
+
+### Arquitectura
+
+El entorno Docker utiliza dos servicios:
+
+| Servicio | Descripción |
+|---|---|
+| web | Aplicación Django ejecutada mediante Gunicorn |
+| db | Base de datos MySQL 8.4 |
+
+Los datos de MySQL se conservan mediante un volumen persistente de Docker.
+
+### Archivos de configuración
+
+- `Dockerfile`: construcción de la imagen de Django.
+- `compose.yaml`: configuración de los contenedores.
+- `.dockerignore`: exclusión de archivos innecesarios.
+- `.env.docker`: variables de entorno locales.
+- `banco/settings_docker.py`: configuración específica para Docker.
+
+### Iniciar el proyecto
+
+Desde PowerShell, en la carpeta raíz del proyecto:
+
+```powershell
+docker compose -f .\banco\compose.yaml --env-file .\banco\.env.docker up -d --build
+```
+
+### Aplicar migraciones
+
+```powershell
+docker compose -f .\banco\compose.yaml --env-file .\banco\.env.docker exec web python manage.py migrate
+```
+
+### Crear usuario administrador
+
+```powershell
+docker compose -f .\banco\compose.yaml --env-file .\banco\.env.docker exec web python manage.py createsuperuser
+```
+
+### Verificar los servicios
+
+```powershell
+docker compose -f .\banco\compose.yaml --env-file .\banco\.env.docker ps
+```
+
+### Acceder a la aplicación
+
+- Aplicación web: http://localhost:8000/
+- API REST: http://localhost:8000/api/clientes/
+- Administración: http://localhost:8000/admin/
+
+**Nota de seguridad:** el archivo `.env.docker` contiene variables de configuración locales y no debe publicarse en GitHub. Esta configuración Docker está destinada al entorno de desarrollo y demostración.
+
 ## Estructura del proyecto
 
 ```text
