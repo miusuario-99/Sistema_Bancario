@@ -108,6 +108,30 @@ El proyecto incorpora una API REST desarrollada con Django REST Framework para l
 - Acceso diferenciado para Administrador, Cajero y Supervisor.
 - Eliminación física de clientes deshabilitada.
 
+## Evidencias de pruebas de la API REST
+
+Se realizaron pruebas funcionales utilizando Postman para verificar las operaciones HTTP de la API REST.
+
+| Método | Operación | Resultado HTTP |
+|---|---|---|
+| GET | Listar clientes | 200 OK |
+| POST | Registrar cliente | 201 Created |
+| PATCH | Actualización parcial | 200 OK |
+| PUT | Reemplazo completo | 200 OK |
+| DELETE | Eliminación física | 405 Method Not Allowed |
+
+### Validaciones realizadas
+
+- Consulta y registro de clientes.
+- Actualización parcial y completa de información.
+- Autenticación mediante sesiones y protección CSRF.
+- Control de permisos de acceso.
+- Protección de registros mediante la deshabilitación de la eliminación física.
+
+La operación DELETE devuelve HTTP 405 e indica que debe utilizarse el procedimiento de desactivación del cliente.
+
+**Herramienta de pruebas:** Postman.
+
 ## Ejecución con Docker
 
 El proyecto también puede ejecutarse mediante Docker y Docker Compose, utilizando contenedores independientes para Django y MySQL.
